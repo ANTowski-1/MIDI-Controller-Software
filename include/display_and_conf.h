@@ -24,7 +24,7 @@ extern void lcdClear();
 extern void settings();
 extern void encDisplay(int encNum, int encVal);
 extern void menuTab(int tabNum);
-
+extern void displayTransport();
 
 // Config Functions
 extern void loadCfg();
@@ -32,3 +32,9 @@ extern void saveCfg();
 extern void applyCfg();
 extern void saveConfByTab(int tabNum, int chosenOption);
 extern void loadCSToTransIntStruct();
+
+
+extern uint8_t cfgSource1;
+extern uint8_t cfgSource2;
+extern uint8_t cfgSink1;
+extern uint8_t cfgSink2;

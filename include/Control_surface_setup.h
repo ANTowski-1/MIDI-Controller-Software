@@ -87,6 +87,7 @@ CCButtonLatched muteButtons[] {
     {MBTN4, {23, Channel_1}},
     {MBTN5, {24, Channel_1}},
     {MBTN6, {25, Channel_1}},
+    {BTN_ENC2, {119, Channel_1}},
 };
 
 CCPotentiometer pots[] {

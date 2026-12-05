@@ -13,6 +13,7 @@ Licensed under GPL-3.0.*/
 #include <iostream>
 #include <Control_Surface.h>
 #include <main.h>
+#include <transportIcons.h>
 
 BB_SPI_LCD lcd;
 
@@ -40,16 +41,42 @@ extern pin_t BTN_ENC1;
 // Main UI variables
 char CCValPadded[4];
 
+// Transport Modes icon names
+void transIcon(int transNum, int xPlace, int yPlace) {
+    int xPos = 30 + 90 * xPlace;
+    int yPos = 30 + 20 * yPlace;
+    // if (transNum == 0){
+    //     lcd.drawPattern(CS_graf, 4, x, yPos, 32, 16, LCD_UI, 32);
+    // } else if (transNum == 1) {
+    //     lcd.drawPattern(CS_graf, 4, x, y, 32, 16, LCD_UI, 32);
+    // } else if (transNum == 2) {
+    //     lcd.drawPattern(CS_graf, 4, x, y, 32, 16, LCD_UI, 32);
+    // } else if (transNum == 3) {
+    //     lcd.drawPattern(CS_graf, 4, x, y, 32, 16, LCD_UI, 32);
+    // } else if (transNum == 4) {
+    //     lcd.drawPattern(CS_graf, 4, x, y, 32, 16, LCD_UI, 32);
+    // }
+}
+
+//PSRAM buffer allocation
+
+
 // Initialise the display
 void tft_init(){
     SPI.begin(12,13,11);
     lcd.begin(LCD_ST7789, FLAGS_INVERT, 40000000, 14, 17, 18, -1, 13, 11, 12);
     delay(100);
+    lcd.allocBuffer();
     lcd.setRotation(270);
     lcd.fillScreen(LCD_BG);
     lcd.setTextColor(LCD_TXT, LCD_BG);
     lcd.setFont(FONT_12x16);
-    Serial.println("Display Have been succesfully initialised!");
+    Serial0.println("Display Have been succesfully initialised!");
+    if (lcd.getBuffer() != nullptr) {
+        Serial0.println("Backbuffer exists!");
+    } else {
+        Serial0.println("Backbuffer does not exist!");
+    }
 }
 
 // Display mute buttons state based on the btn number
@@ -165,7 +192,7 @@ void settings(){
                     }
                     return;
                 }
-            } // Encoder checking if's
+            } // Encoder checking if's, 32
         }
     } // while(true)
 } // void settings
@@ -285,6 +312,16 @@ void menuTab(int tabNum){
             }
         }
     }
+}
+
+void displayTransport() {
+    lcd.drawPattern((uint8_t*)bitmap_transIconArray[cfgSource1], 4, 30, 15, 32, 16, LCD_UI, 32);
+    lcd.drawPattern((uint8_t*)bitmap_transIconArray[5], 4, 70, 15, 32, 16, LCD_UI, 32);
+    lcd.drawPattern((uint8_t*)bitmap_transIconArray[cfgSink1], 4, 110, 15, 32, 16, LCD_UI, 32);
+    lcd.drawPattern((uint8_t*)bitmap_transIconArray[cfgSource2], 4, 30, 35, 32, 16, LCD_UI, 32);
+    lcd.drawPattern((uint8_t*)bitmap_transIconArray[5], 4, 70, 35, 32, 16, LCD_UI, 32);
+    lcd.drawPattern((uint8_t*)bitmap_transIconArray[cfgSink2], 4, 110, 35, 32, 16, LCD_UI, 32);
+    lcd.display(0, 0, 150, 100);
 }
 
 // Clear the whole display

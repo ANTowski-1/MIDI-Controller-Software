@@ -27,6 +27,8 @@ int currentEncUpdate = 0;
 int currentEncVal{1};
 int lastEncVal{127};
 
+
+
 // Config variables
 int lastConfBtnCheck{};
 int lastConfBtnState{1};
@@ -106,8 +108,10 @@ void setup() {
     configBank.select(0);
     tft_init();
     potBtnUpdate(true);
+    displayTransport();
     lastDispUpdate = millis();
     lastConfBtnCheck = millis();
+    // displayTransport(transportCfg::source1, transportCfg::sink1, transportCfg::source2, transportCfg::sink2);
     if (debugMode == 1) Serial0.println("Setup complete");
 }
 
@@ -128,6 +132,8 @@ void loop() {
             settings();
             lcdClear();
             potBtnUpdate(true);
+            displayTransport();
+            // displayTransport(transportCfg::source1, transportCfg::sink1, transportCfg::source2, transportCfg::sink2);
             enc[0].setSpeedMultiply(4);
         }
         lastConfBtnState = currentConfBtnState;
